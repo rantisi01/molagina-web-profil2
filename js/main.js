@@ -181,16 +181,12 @@ const WALinkGenerator = (function () {
    */
   const WA_TEMPLATES = {
     menu_order: {
-      message: "Halo, saya ingin memesan {item} dari menu MOLAGINA Café",
+      message: "Halo, saya ingin memesan {item} dari menu MOLAGINA CLUB",
       requiredContext: ["item"]
     },
     class_booking: {
       message: "Halo, saya ingin booking kelas {className} di MOLAGINA Studio",
       requiredContext: ["className"]
-    },
-    free_trial: {
-      message: "Halo, saya tertarik dengan free trial di MOLAGINA Studio",
-      requiredContext: []
     },
     package_inquiry: {
       message: "Halo, saya ingin tanya tentang paket {packageName} di MOLAGINA Fight Club",
