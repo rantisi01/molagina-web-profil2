@@ -24,7 +24,12 @@ describe('WALinkGenerator error handling', () => {
     // No unresolved {item} placeholder should remain
     expect(result).not.toMatch(/\{item\}/);
     // The template text should still be present
-    expect(result).toContain('MOLAGINA Café');
+    expect(result).toContain('MOLAGINA CLUB');
+  });
+
+  test('rejects phone numbers outside WhatsApp-supported length', () => {
+    expect(WALinkGenerator.generate('1234567', 'general_contact', { floor: 'Café' })).toBeNull();
+    expect(WALinkGenerator.generate('1234567890123456', 'general_contact', { floor: 'Café' })).toBeNull();
   });
 
   test('empty phone number returns null', () => {
