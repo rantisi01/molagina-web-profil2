@@ -1059,6 +1059,36 @@
     </div>
   </footer>
 
+  <!-- WhatsApp branch selection modal -->
+  <div class="wa-branch-modal" id="wa-branch-modal" aria-hidden="true">
+    <div class="wa-branch-modal__backdrop" data-wa-modal-close></div>
+    <section class="wa-branch-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="wa-branch-modal-title" aria-describedby="wa-branch-modal-description">
+      <button class="wa-branch-modal__close" type="button" aria-label="Tutup modal" data-wa-modal-close>&times;</button>
+      <span class="wa-branch-modal__eyebrow">MOLAGINA • WHATSAPP</span>
+      <h2 class="wa-branch-modal__title" id="wa-branch-modal-title">Pilih Cabang</h2>
+      <p class="wa-branch-modal__description" id="wa-branch-modal-description">Pilih lokasi yang ingin kamu hubungi. Pesan akan disesuaikan dengan kebutuhanmu.</p>
+      <div class="wa-branch-modal__options">
+        <button class="wa-branch-option" type="button" data-wa-branch="makassar">
+          <span class="wa-branch-option__icon" aria-hidden="true">⌖</span>
+          <span class="wa-branch-option__content">
+            <strong>VidaView Makassar</strong>
+            <small>Jl. Topaz Raya, Makassar</small>
+          </span>
+          <span class="wa-branch-option__arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="wa-branch-option" type="button" data-wa-branch="gowa">
+          <span class="wa-branch-option__icon" aria-hidden="true">⌖</span>
+          <span class="wa-branch-option__content">
+            <strong>MOLAGINA Gowa</strong>
+            <small>Ruko Citra Garden, Gowa</small>
+          </span>
+          <span class="wa-branch-option__arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <p class="wa-branch-modal__note">WhatsApp akan terbuka di tab baru.</p>
+    </section>
+  </div>
+
   <!-- JavaScript -->
   <script src="js/main.js"></script>
 </body>
