@@ -4,6 +4,7 @@
  */
 
 const WA_TEMPLATES = {
+  free_trial: { message: 'Halo, saya ingin konsultasi gratis di MOLAGINA', requiredContext: [] },
   menu_order: {
     message: "Halo, saya ingin memesan {item} dari menu MOLAGINA CLUB",
     requiredContext: ["item"]
@@ -41,7 +42,7 @@ function getTemplate(templateKey, context) {
     return '';
   });
 
-  return message;
+  return message.replace(/\\s{2,}/g, ' ').trim();
 }
 
 function encodeMessage(message) {
@@ -51,7 +52,7 @@ function encodeMessage(message) {
 function generate(phoneNumber, templateKey, context) {
   var cleanPhone = String(phoneNumber || '').replace(/\D/g, '');
 
-  if (!cleanPhone) {
+  if (cleanPhone.length < 8 || cleanPhone.length > 15) {
     return null;
   }
 
