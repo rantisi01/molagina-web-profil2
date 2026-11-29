@@ -402,7 +402,7 @@ document.addEventListener('DOMContentLoaded', function () {
       option.addEventListener('click', function () {
         var branch = WA_BRANCHES[option.dataset.waBranch];
         if (!branch || !pendingWaMessage) return;
-        var message = 'Cabang: ' + branch.name + '\\n\\n' + pendingWaMessage;
+        var message = 'Cabang: ' + branch.name + '\n\n' + pendingWaMessage;
         var url = 'https://wa.me/' + branch.phone + '?text=' + encodeURIComponent(message);
         closeBranchModal();
         WALinkGenerator.openLink(url);
