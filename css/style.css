@@ -2328,3 +2328,30 @@ iframe {
     font-size: 2rem;
   }
 }
+
+
+/* ============================================
+   WhatsApp Branch Selection Modal
+   ============================================ */
+.wa-modal-open { overflow: hidden; }
+.wa-branch-modal { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 20px; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .25s ease, visibility .25s ease; }
+.wa-branch-modal.is-open { visibility: visible; opacity: 1; pointer-events: auto; }
+.wa-branch-modal__backdrop { position: absolute; inset: 0; background: rgba(5, 20, 35, .72); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+.wa-branch-modal__dialog { position: relative; width: min(100%, 460px); padding: clamp(24px, 5vw, 36px); border: 1px solid rgba(13, 51, 86, .12); border-radius: 22px; background: var(--offwhite); color: var(--navy); box-shadow: 0 24px 70px rgba(0, 0, 0, .28); transform: translateY(18px) scale(.98); transition: transform .25s ease; }
+.wa-branch-modal.is-open .wa-branch-modal__dialog { transform: translateY(0) scale(1); }
+.wa-branch-modal__close { position: absolute; top: 12px; right: 14px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--navy); font-size: 28px; line-height: 1; transition: background .2s ease; }
+.wa-branch-modal__close:hover { background: rgba(13, 51, 86, .08); }
+.wa-branch-modal__eyebrow { display: inline-block; margin-bottom: 10px; color: var(--pink); font: 700 .76rem var(--font-body); letter-spacing: .14em; }
+.wa-branch-modal__title { margin: 0 38px 8px 0; color: var(--navy); font-size: clamp(1.65rem, 5vw, 2rem); }
+.wa-branch-modal__description { margin: 0 0 22px; color: #506477; font-size: .94rem; }
+.wa-branch-modal__options { display: grid; gap: 12px; }
+.wa-branch-option { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border: 1px solid rgba(13, 51, 86, .14); border-radius: 14px; background: var(--white); text-align: left; color: var(--navy); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.wa-branch-option:hover, .wa-branch-option:focus-visible { border-color: var(--pink); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(13, 51, 86, .1); outline: none; }
+.wa-branch-option__icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 12px; background: rgba(255, 0, 127, .09); color: var(--pink); font-size: 1.45rem; }
+.wa-branch-option__content { display: grid; gap: 2px; flex: 1; }
+.wa-branch-option__content strong { font: 700 1rem var(--font-body); }
+.wa-branch-option__content small { color: #65788a; font-size: .82rem; }
+.wa-branch-option__arrow { color: var(--pink); font-size: 1.2rem; font-weight: 700; }
+.wa-branch-modal__note { margin: 18px 0 0; color: #728396; text-align: center; font-size: .78rem; }
+@media (max-width: 480px) { .wa-branch-modal { padding: 14px; } .wa-branch-modal__dialog { border-radius: 18px; padding: 24px 18px; } .wa-branch-option { padding: 13px; gap: 11px; } }
+@media (prefers-reduced-motion: reduce) { .wa-branch-modal, .wa-branch-modal__dialog, .wa-branch-option { transition: none; } }

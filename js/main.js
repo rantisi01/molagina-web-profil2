@@ -180,6 +180,7 @@ const WALinkGenerator = (function () {
    * and a list of required context keys.
    */
   const WA_TEMPLATES = {
+    free_trial: { message: 'Halo, saya ingin konsultasi gratis di MOLAGINA', requiredContext: [] },
     menu_order: {
       message: "Halo, saya ingin memesan {item} dari menu MOLAGINA CLUB",
       requiredContext: ["item"]
@@ -228,7 +229,7 @@ const WALinkGenerator = (function () {
       return '';
     });
 
-    return message;
+    return message.replace(/\s{2,}/g, ' ').trim();
   }
 
   /**
@@ -255,7 +256,7 @@ const WALinkGenerator = (function () {
     // Strip non-digit characters from phone number
     var cleanPhone = String(phoneNumber || '').replace(/\D/g, '');
 
-    if (!cleanPhone) {
+    if (cleanPhone.length < 8 || cleanPhone.length > 15) {
       console.error('[WALinkGenerator] Empty phone number. Cannot generate WhatsApp link.');
       return null;
     }
@@ -277,7 +278,7 @@ const WALinkGenerator = (function () {
       console.error('[WALinkGenerator] No URL provided to openLink.');
       return;
     }
-    window.open(url, '_blank');
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   // Public API
@@ -350,24 +351,67 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   var ctaButtons = document.querySelectorAll('[data-wa-template]');
+  var branchModal = document.getElementById('wa-branch-modal');
+  var lastModalTrigger = null;
+  var pendingWaMessage = '';
+  var WA_BRANCHES = {
+    makassar: { name: 'VidaView Makassar', phone: '6285825433582' },
+    gowa: { name: 'MOLAGINA Gowa', phone: '6282345671170' }
+  };
+
+  function closeBranchModal() {
+    if (!branchModal) return;
+    branchModal.classList.remove('is-open');
+    branchModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('wa-modal-open');
+    if (lastModalTrigger) lastModalTrigger.focus();
+  }
+
+  function openBranchModal(trigger, message) {
+    if (!branchModal) return;
+    lastModalTrigger = trigger;
+    pendingWaMessage = message;
+    branchModal.classList.add('is-open');
+    branchModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('wa-modal-open');
+    var firstOption = branchModal.querySelector('[data-wa-branch]');
+    if (firstOption) firstOption.focus();
+  }
 
   ctaButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      var phone = button.dataset.waPhone || '';
-      var templateKey = button.dataset.waTemplate || '';
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      var templateKey = button.dataset.waTemplate || 'general_contact';
       var contextRaw = button.dataset.waContext || '{}';
       var context = {};
-
       try {
         context = JSON.parse(contextRaw);
       } catch (e) {
         console.warn('[CTA Wiring] Invalid JSON in data-wa-context:', contextRaw);
       }
-
-      var url = WALinkGenerator.generate(phone, templateKey, context);
-      WALinkGenerator.openLink(url);
+      pendingWaMessage = WALinkGenerator.getTemplate(templateKey, context);
+      openBranchModal(button, pendingWaMessage);
     });
   });
+
+  if (branchModal) {
+    branchModal.querySelectorAll('[data-wa-modal-close]').forEach(function (el) {
+      el.addEventListener('click', closeBranchModal);
+    });
+    branchModal.querySelectorAll('[data-wa-branch]').forEach(function (option) {
+      option.addEventListener('click', function () {
+        var branch = WA_BRANCHES[option.dataset.waBranch];
+        if (!branch || !pendingWaMessage) return;
+        var message = 'Cabang: ' + branch.name + '\n\n' + pendingWaMessage;
+        var url = 'https://wa.me/' + branch.phone + '?text=' + encodeURIComponent(message);
+        closeBranchModal();
+        WALinkGenerator.openLink(url);
+      });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && branchModal.classList.contains('is-open')) closeBranchModal();
+    });
+  }
 });
 
 
@@ -388,6 +432,7 @@ var CarouselController = (function () {
     if (!carousel) return;
 
     track = carousel.querySelector('.carousel__track');
+    if (!track) return;
     slides = Array.from(track.querySelectorAll('.carousel__slide'));
     prevBtn = carousel.querySelector('.carousel__btn--prev');
     nextBtn = carousel.querySelector('.carousel__btn--next');
@@ -401,12 +446,12 @@ var CarouselController = (function () {
     startAutoPlay();
 
     // Event listeners
-    prevBtn.addEventListener('click', function () {
+    if (prevBtn) prevBtn.addEventListener('click', function () {
       goTo(currentIndex - 1);
       resetAutoPlay();
     });
 
-    nextBtn.addEventListener('click', function () {
+    if (nextBtn) nextBtn.addEventListener('click', function () {
       goTo(currentIndex + 1);
       resetAutoPlay();
     });
@@ -478,6 +523,7 @@ var CarouselController = (function () {
 
   function updateCarousel() {
     // Calculate offset based on slide width + gap
+    if (!slides || !slides.length || !track) return;
     var slideEl = slides[0];
     var gap = parseInt(getComputedStyle(track).gap) || 16;
     var slideWidth = slideEl.offsetWidth + gap;
@@ -486,14 +532,14 @@ var CarouselController = (function () {
     track.style.transform = 'translateX(-' + offset + 'px)';
 
     // Update dots
-    var dots = dotsContainer.querySelectorAll('.carousel__dot');
+    var dots = dotsContainer ? dotsContainer.querySelectorAll('.carousel__dot') : [];
     dots.forEach(function (dot, i) {
       dot.classList.toggle('active', i === currentIndex);
     });
 
     // Update button states visually (optional: dim at edges)
-    prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
-    nextBtn.style.opacity = currentIndex === getMaxIndex() ? '0.5' : '1';
+    if (prevBtn) prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+    if (nextBtn) nextBtn.style.opacity = currentIndex === getMaxIndex() ? '0.5' : '1';
   }
 
   function createDots() {
