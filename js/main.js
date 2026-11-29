@@ -180,6 +180,7 @@ const WALinkGenerator = (function () {
    * and a list of required context keys.
    */
   const WA_TEMPLATES = {
+    free_trial: { message: 'Halo, saya ingin konsultasi gratis di MOLAGINA', requiredContext: [] },
     menu_order: {
       message: "Halo, saya ingin memesan {item} dari menu MOLAGINA CLUB",
       requiredContext: ["item"]
@@ -228,7 +229,7 @@ const WALinkGenerator = (function () {
       return '';
     });
 
-    return message;
+    return message.replace(/\\s{2,}/g, ' ').trim();
   }
 
   /**
@@ -255,7 +256,7 @@ const WALinkGenerator = (function () {
     // Strip non-digit characters from phone number
     var cleanPhone = String(phoneNumber || '').replace(/\D/g, '');
 
-    if (!cleanPhone) {
+    if (cleanPhone.length < 8 || cleanPhone.length > 15) {
       console.error('[WALinkGenerator] Empty phone number. Cannot generate WhatsApp link.');
       return null;
     }
@@ -277,7 +278,7 @@ const WALinkGenerator = (function () {
       console.error('[WALinkGenerator] No URL provided to openLink.');
       return;
     }
-    window.open(url, '_blank');
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   // Public API
@@ -388,6 +389,7 @@ var CarouselController = (function () {
     if (!carousel) return;
 
     track = carousel.querySelector('.carousel__track');
+    if (!track) return;
     slides = Array.from(track.querySelectorAll('.carousel__slide'));
     prevBtn = carousel.querySelector('.carousel__btn--prev');
     nextBtn = carousel.querySelector('.carousel__btn--next');
@@ -401,12 +403,12 @@ var CarouselController = (function () {
     startAutoPlay();
 
     // Event listeners
-    prevBtn.addEventListener('click', function () {
+    if (prevBtn) prevBtn.addEventListener('click', function () {
       goTo(currentIndex - 1);
       resetAutoPlay();
     });
 
-    nextBtn.addEventListener('click', function () {
+    if (nextBtn) nextBtn.addEventListener('click', function () {
       goTo(currentIndex + 1);
       resetAutoPlay();
     });
@@ -478,6 +480,7 @@ var CarouselController = (function () {
 
   function updateCarousel() {
     // Calculate offset based on slide width + gap
+    if (!slides || !slides.length || !track) return;
     var slideEl = slides[0];
     var gap = parseInt(getComputedStyle(track).gap) || 16;
     var slideWidth = slideEl.offsetWidth + gap;
@@ -486,14 +489,14 @@ var CarouselController = (function () {
     track.style.transform = 'translateX(-' + offset + 'px)';
 
     // Update dots
-    var dots = dotsContainer.querySelectorAll('.carousel__dot');
+    var dots = dotsContainer ? dotsContainer.querySelectorAll('.carousel__dot') : [];
     dots.forEach(function (dot, i) {
       dot.classList.toggle('active', i === currentIndex);
     });
 
     // Update button states visually (optional: dim at edges)
-    prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
-    nextBtn.style.opacity = currentIndex === getMaxIndex() ? '0.5' : '1';
+    if (prevBtn) prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+    if (nextBtn) nextBtn.style.opacity = currentIndex === getMaxIndex() ? '0.5' : '1';
   }
 
   function createDots() {
