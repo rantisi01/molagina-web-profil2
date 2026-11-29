@@ -42,7 +42,7 @@ function getTemplate(templateKey, context) {
     return '';
   });
 
-  return message.replace(/\\s{2,}/g, ' ').trim();
+  return message.replace(/\s{2,}/g, ' ').trim();
 }
 
 function encodeMessage(message) {
