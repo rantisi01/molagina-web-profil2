@@ -229,7 +229,7 @@ const WALinkGenerator = (function () {
       return '';
     });
 
-    return message.replace(/\\s{2,}/g, ' ').trim();
+    return message.replace(/\s{2,}/g, ' ').trim();
   }
 
   /**
