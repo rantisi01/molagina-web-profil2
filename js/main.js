@@ -351,24 +351,67 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   var ctaButtons = document.querySelectorAll('[data-wa-template]');
+  var branchModal = document.getElementById('wa-branch-modal');
+  var lastModalTrigger = null;
+  var pendingWaMessage = '';
+  var WA_BRANCHES = {
+    makassar: { name: 'VidaView Makassar', phone: '6285825433582' },
+    gowa: { name: 'MOLAGINA Gowa', phone: '6282345671170' }
+  };
+
+  function closeBranchModal() {
+    if (!branchModal) return;
+    branchModal.classList.remove('is-open');
+    branchModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('wa-modal-open');
+    if (lastModalTrigger) lastModalTrigger.focus();
+  }
+
+  function openBranchModal(trigger, message) {
+    if (!branchModal) return;
+    lastModalTrigger = trigger;
+    pendingWaMessage = message;
+    branchModal.classList.add('is-open');
+    branchModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('wa-modal-open');
+    var firstOption = branchModal.querySelector('[data-wa-branch]');
+    if (firstOption) firstOption.focus();
+  }
 
   ctaButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      var phone = button.dataset.waPhone || '';
-      var templateKey = button.dataset.waTemplate || '';
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      var templateKey = button.dataset.waTemplate || 'general_contact';
       var contextRaw = button.dataset.waContext || '{}';
       var context = {};
-
       try {
         context = JSON.parse(contextRaw);
       } catch (e) {
         console.warn('[CTA Wiring] Invalid JSON in data-wa-context:', contextRaw);
       }
-
-      var url = WALinkGenerator.generate(phone, templateKey, context);
-      WALinkGenerator.openLink(url);
+      pendingWaMessage = WALinkGenerator.getTemplate(templateKey, context);
+      openBranchModal(button, pendingWaMessage);
     });
   });
+
+  if (branchModal) {
+    branchModal.querySelectorAll('[data-wa-modal-close]').forEach(function (el) {
+      el.addEventListener('click', closeBranchModal);
+    });
+    branchModal.querySelectorAll('[data-wa-branch]').forEach(function (option) {
+      option.addEventListener('click', function () {
+        var branch = WA_BRANCHES[option.dataset.waBranch];
+        if (!branch || !pendingWaMessage) return;
+        var message = 'Cabang: ' + branch.name + '\\n\\n' + pendingWaMessage;
+        var url = 'https://wa.me/' + branch.phone + '?text=' + encodeURIComponent(message);
+        closeBranchModal();
+        WALinkGenerator.openLink(url);
+      });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && branchModal.classList.contains('is-open')) closeBranchModal();
+    });
+  }
 });
 
 
