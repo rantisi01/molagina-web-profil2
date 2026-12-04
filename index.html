@@ -392,7 +392,7 @@
               </p>
 
               <p class="studio-card__schedule">
-                Senin, Rabu, Jumat — 07:00
+                Senin, Rabu, Jumat 
               </p>
 
               <button class="cta-btn cta-btn--primary cta-btn--rounded studio-card__cta" data-wa-phone="6285825433582"
@@ -419,7 +419,7 @@
               </p>
 
               <p class="studio-card__schedule">
-                Senin, Rabu, Jumat — 07:00
+                Senin, Rabu, Jumat
               </p>
 
               <button class="cta-btn cta-btn--primary cta-btn--rounded studio-card__cta" data-wa-phone="6285825433582"
@@ -447,7 +447,7 @@
               </p>
 
               <p class="studio-card__schedule">
-                Selasa, Kamis — 08:00
+                Selasa, Kamis 
               </p>
 
               <button class="cta-btn cta-btn--primary cta-btn--rounded studio-card__cta" data-wa-phone="6285825433582"
@@ -475,7 +475,7 @@
               </p>
 
               <p class="studio-card__schedule">
-                Selasa, Kamis, Sabtu — 09:00
+                Selasa, Kamis, Sabtu 
               </p>
 
               <button class="cta-btn cta-btn--primary cta-btn--rounded studio-card__cta" data-wa-phone="6285825433582"
@@ -502,7 +502,7 @@
               </p>
 
               <p class="studio-card__schedule">
-                Senin – Sabtu — 06:00
+                Senin – Sabtu 
               </p>
 
               <button class="cta-btn cta-btn--primary cta-btn--rounded studio-card__cta" data-wa-phone="6285825433582"
@@ -529,7 +529,7 @@
               </p>
 
               <p class="studio-card__schedule">
-                Senin – Sabtu — 06:00
+                Senin – Sabtu 
               </p>
 
               <button class="cta-btn cta-btn--primary cta-btn--rounded studio-card__cta" data-wa-phone="6285825433582"
@@ -554,7 +554,7 @@
               </p>
 
               <p class="studio-card__schedule">
-                Senin – Sabtu — 06:00
+                Senin – Sabtu 
               </p>
 
               <button class="cta-btn cta-btn--primary cta-btn--rounded studio-card__cta" data-wa-phone="6285825433582"
@@ -989,21 +989,41 @@
           </div>
 
           <!-- Google Maps Embed -->
-          <div class="contact__map" data-animate="slide-up">
-            <h3 class="contact__map-title">Lokasi Kami</h3>
-            <div class="contact__map-wrapper">
-              <!-- Fallback shown if Google Maps iframe fails to load -->
-              <div class="contact__map-fallback" aria-hidden="true">
-                <span class="contact__map-fallback-icon">📍</span>
-                <p class="contact__map-fallback-text">Peta tidak dapat dimuat.</p>
-                <a href="https://www.google.com/maps/search/MOLAGINA+Makassar" target="_blank" rel="noopener noreferrer"
-                  class="contact__map-fallback-link">
-                  Buka di Google Maps
-                </a>
-              </div>
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3270.007631401352!2d119.4426429!3d-5.1550702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbee39725acf557%3A0xb984e02165d467e5!2sMOLAGINA!5e1!3m2!1sid!2sid!4v1779772595008!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="contact__map" data-animate="slide-up" style="margin-top: 3rem;">
+            <h3 class="contact__map-title">Lokasi Cabang Kami</h3>
+            <div class="contact__map-tabs" role="tablist" aria-label="Pilih lokasi cabang">
+              <button type="button" class="contact__map-tab" id="map-tab-vidaview" role="tab" aria-selected="true" aria-controls="map-panel-vidaview">VidaView Makassar</button>
+              <button type="button" class="contact__map-tab" id="map-tab-citragarden" role="tab" aria-selected="false" aria-controls="map-panel-citragarden" tabindex="-1">Citra Garden Gowa</button>
             </div>
-            <p class="contact__map-address">📍 Makassar, Sulawesi Selatan, Indonesia</p>
+            <div id="map-panel-vidaview" class="contact__map-panel" role="tabpanel" aria-labelledby="map-tab-vidaview">
+              <div class="contact__map-wrapper">
+                <iframe title="Google Maps MOLAGINA VidaView Makassar" src="https://www.google.com/maps?q=VidaView+Makassar&output=embed" width="600" height="450" style="border:0; width:100%;" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+              <p class="contact__map-address">📍 VidaView, Makassar, Sulawesi Selatan</p>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=VidaView+Makassar" target="_blank" rel="noopener noreferrer">Buka di Google Maps</a>
+            </div>
+            <div id="map-panel-citragarden" class="contact__map-panel" role="tabpanel" aria-labelledby="map-tab-citragarden" hidden>
+              <div class="contact__map-wrapper">
+                <iframe title="Google Maps MOLAGINA Citra Garden Gowa" src="https://www.google.com/maps?q=Citra+Garden+Gowa&output=embed" width="600" height="450" style="border:0; width:100%;" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+              <p class="contact__map-address">📍 Citra Garden, Gowa, Sulawesi Selatan</p>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Citra+Garden+Gowa" target="_blank" rel="noopener noreferrer">Buka di Google Maps</a>
+            </div>
+            <script>
+              (() => {
+                const tabs = document.querySelectorAll('.contact__map-tabs [role="tab"]');
+                tabs.forEach((tab) => {
+                  tab.addEventListener('click', () => {
+                    tabs.forEach((item) => {
+                      const selected = item === tab;
+                      item.setAttribute('aria-selected', String(selected));
+                      item.tabIndex = selected ? 0 : -1;
+                      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+                    });
+                  });
+                });
+              })();
+            </script>
           </div>
         </div>
       </div>
@@ -1102,7 +1122,7 @@
           <span class="wa-branch-option__icon" aria-hidden="true">⌖</span>
           <span class="wa-branch-option__content">
             <strong>VidaView Makassar</strong>
-            <small>Jl. Topaz Raya, Makassar</small>
+            <small>Jl. Ance Dg Ngoyo, Makassar</small>
           </span>
           <span class="wa-branch-option__arrow" aria-hidden="true">↗</span>
         </button>
