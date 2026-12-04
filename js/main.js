@@ -356,7 +356,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var pendingWaMessage = '';
   var WA_BRANCHES = {
     makassar: { name: 'VidaView Makassar', phone: '6285825433582' },
-    gowa: { name: 'MOLAGINA Gowa', phone: '6282345671170' }
+    gowa: { name: 'MOLAGINA Gowa', phone: '6282393191122' }
   };
 
   function closeBranchModal() {

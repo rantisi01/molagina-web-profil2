@@ -83,7 +83,7 @@
   <main>
     <section id="hero" aria-label="Hero">
       <video class="hero__video" autoplay muted loop playsinline poster="assets/images/foto-gedung.webp">
-        <source src="assets/images/hero-video-testing.mp4" type="video/mp4">
+        <source src="assets/video/highlight.mp4" type="video/mp4">
       </video>
       <div class="hero__content">
         <h1 class="hero__headline"><img src="assets/logo/logo-molagina-final.png" alt="MOLAGINA"
@@ -112,14 +112,44 @@
           <!-- Column 1: Text Content -->
           <div class="about-text" data-animate="slide-in-left">
 
-            <h2 class="about-tagline">Molagina: Satu Tempat untuk semua Kebutuhan hidup sehat</h2>
-            <p>Hidup sehat itu penting, tapi sulit kalau harus bolak-balik ke berbagai tempat untuk olahraga. Capek,
-              kan?</p>
-            <p><span class="brand-name">MOLAGINA</span> hadir di Makassar dengan solusi lengkap: café dengan minuman dan
-              makanan sehat, studio fitness (yoga, poundfit, zumba), dan training camp (boxing, muaythai). Semuanya
-              terintegrasi dalam satu visi: kesehatan dimulai dari konsumsi, gerakan, dan mental.</p>
-            <p>Dengan lokasi di Makassar dan Gowa, <span class="brand-name">MOLAGINA</span> adalah solusi praktis untuk
-              masyarakat Sulawesi Selatan. Semua yang kamu butuhkan, ada di satu tempat.</p>
+            <h2 class="about-tagline">MOLAGINA: Satu Tempat untuk Menjalani Hidup Sehat</h2>
+            <div id="about-copy" style="max-height: 300px; overflow: hidden; text-overflow: ellipsis;  transition: max-height 0.3s ease;">
+              <p>Menjalani hidup sehat seharusnya terasa lebih mudah dan menyenangkan. Tidak perlu berpindah-pindah tempat
+              untuk memenuhi kebutuhan nutrisi, olahraga, dan kebugaran tubuh. Semuanya bisa dimulai dari satu tempat.</p>
+              <p><span class="brand-name">MOLAGINA</span> hadir sebagai ruang terpadu untuk mendukung gaya hidup sehat
+              masyarakat Makassar, Gowa, dan sekitarnya. Kami menggabungkan healthy cafe, fitness studio, dan training
+              camp dalam satu ekosistem yang saling melengkapi.</p>
+              <p >Melalui Molagina Club, kami menghadirkan pilihan minuman bernutrisi dan makanan sehat untuk mendukung
+              kebutuhan nutrisi sehari-hari.</p>
+              <p>Melalui Molagina Studio, tersedia berbagai kelas olahraga seperti Yoga, Pilates, Pound Fit, Zumba,
+              Strength Training, dan program kebugaran lainnya yang dirancang untuk berbagai kebutuhan dan tingkat
+              kebugaran.</p>
+              <p>Sementara itu, Molagina Fight Club menjadi ruang bagi kamu yang ingin mengembangkan kekuatan, ketahanan,
+              dan kemampuan bela diri melalui program latihan seperti Boxing dan Muay Thai.</p>
+              <p>Kami percaya bahwa hidup sehat bukan hanya tentang apa yang kita konsumsi atau seberapa sering kita
+              berolahraga, tetapi juga tentang membangun kebiasaan positif yang berkelanjutan.</p>
+              <p>Dengan mengintegrasikan nutrisi, aktivitas fisik, dan komunitas dalam satu tempat, <span
+                class="brand-name">MOLAGINA</span> hadir untuk menjadi bagian dari perjalanan hidup sehatmu.</p>
+              <p><strong>MOLAGINA — Nourish Your Body, Move Your Body, Live Better.</strong></p>
+            </div>
+            <button type="button" id="about-readmore" aria-expanded="false" aria-controls="about-copy"
+              class="readmore-btn">
+              Baca selengkapnya
+            </button>
+            <script>
+              (() => {
+                const text = document.getElementById('about-copy');
+                const button = document.getElementById('about-readmore');
+                const collapsedHeight = 300;
+
+                button.addEventListener('click', () => {
+                  const expanded = button.getAttribute('aria-expanded') === 'true';
+                  button.setAttribute('aria-expanded', String(!expanded));
+                  text.style.maxHeight = expanded ? `${collapsedHeight}px` : `${text.scrollHeight}px`;
+                  button.textContent = expanded ? 'Baca selengkapnya' : 'Baca lebih sedikit';
+                });
+              })();
+            </script>
           </div>
 
           <!-- Column 2: Building Image Collage -->
