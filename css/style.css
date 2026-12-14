@@ -2379,7 +2379,164 @@ iframe {
                 outline: 3px solid rgba(99, 50, 87, 0.35);
                 outline-offset: 3px;
               }
-            
+            /* Pembungkus luar untuk posisi tombol panah & fade */
+.instructor-wrapper-fight {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Efek gradasi halus di tepi kanan menandakan konten berlanjut */
+.instructor-wrapper-fight::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 100%;
+  background: linear-gradient(to left, #0a0a0a 15%, transparent 100%); /* Sesuaikan #0a0a0a dengan warna background web kamu */
+  pointer-events: none;
+  z-index: 2;
+}
+
+.instructor-carousel-fight {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 4px 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.instructor-carousel-fight::-webkit-scrollbar {
+  display: none;
+}
+
+/* 3 kartu utuh + 1 kartu ke-4 mengintip di ujung kanan */
+.instructor-carousel-fight .instructor-carousel__track-fight {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 40px) / 3.2); /* 3.2 membuat kartu ke-4 terlihat sebagian */
+  gap: 20px;
+  padding-right: 40px; /* Ruang ekstra agar kartu terakhir tidak tertutup fade saat di-scroll habis */
+}
+
+/* Desain Kartu */
+.instructor-carousel-fight .instructor-carousel__track-fight > div {
+  scroll-snap-align: start;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.instructor-carousel-fight .instructor-carousel__track-fight > div:hover {
+  transform: translateY(-4px);
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Foto Bulat */
+.instructor-carousel-fight .instructor-card__photo {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffffff;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.instructor-carousel-fight .instructor-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Teks */
+.instructor-card__name-fight,
+.instructor-carousel-fight .instructor-card__name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.instructor-carousel-fight .instructor-card__class {
+  font-size: 0.85rem;
+  color: #d4af37;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Tombol Panah Navigasi */
+.carousel-btn-fight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.carousel-btn-fight:hover {
+  background: #e91e63; /* Warna aksen tombol pink/magenta sesuai web kamu */
+  border-color: #e91e63;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-btn-fight.prev {
+  left: -16px;
+}
+
+.carousel-btn-fight.next {
+  right: -16px;
+}
+
+/* Responsif Tablet */
+@media (max-width: 768px) {
+  .instructor-carousel-fight .instructor-carousel__track-fight {
+    grid-auto-columns: calc((100% - 16px) / 2.2);
+    gap: 16px;
+  }
+  .carousel-btn-fight.prev { left: 4px; }
+  .carousel-btn-fight.next { right: 4px; }
+}
+
+/* Responsif HP */
+@media (max-width: 480px) {
+  .instructor-carousel-fight .instructor-carousel__track-fight {
+    grid-auto-columns: 75%;
+    gap: 14px;
+  }
+  .carousel-btn-fight {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+}
 
 
 /* ============================================
